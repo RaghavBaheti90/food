@@ -1,0 +1,265 @@
+{
+"app": {
+"id": "foodly",
+"name": "Foodly",
+"theme": "light",
+"brand": {
+"primary": "#FF7A00",
+"primaryDark": "#E86C00",
+"secondary": "#111827",
+"surface": "#FFFFFF",
+"background": "#F6F7FB",
+"success": "#22C55E",
+"warning": "#F59E0B",
+"danger": "#EF4444",
+"muted": "#6B7280"
+},
+"typography": {
+"fontFamily": "Inter",
+"scale": { "display": 34, "h1": 28, "h2": 22, "h3": 18, "body": 16, "caption": 13, "overline": 11 },
+"weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 }
+},
+"radius": { "xs": 6, "sm": 10, "md": 14, "lg": 18, "xl": 24, "pill": 999 },
+"shadow": { "card": { "color": "#11182722", "blur": 20, "spread": 0, "y": 10, "x": 0 } },
+"icons": {
+"home": "tabler:home-2",
+"search": "tabler:search",
+"heart": "tabler:heart",
+"bag": "tabler:shopping-bag",
+"profile": "tabler:user",
+"filter": "tabler:adjustments-horizontal",
+"star": "tabler:star",
+"clock": "tabler:clock",
+"map": "tabler:map-pin",
+"coupon": "tabler:ticket",
+"check": "tabler:check",
+"close": "tabler:x"
+},
+"navigation": {
+"tabs": [
+{ "id": "tab_home", "title": "Home", "icon": "home", "screen": "home" },
+{ "id": "tab_search", "title": "Search", "icon": "search", "screen": "browse" },
+{ "id": "tab_orders", "title": "Orders", "icon": "bag", "screen": "orders" },
+{ "id": "tab_favorites", "title": "Favorites", "icon": "heart", "screen": "favorites" },
+{ "id": "tab_profile", "title": "Profile", "icon": "profile", "screen": "profile" }
+],
+"stack": [
+"home","browse","restaurant","dish","cart","checkout","payment","track",
+"orders","favorites","history","filters","edit_profile","settings","success"
+]
+}
+},
+"tokens": {
+"spacing": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "7": 28, "8": 32, "9": 36, "10": 40 },
+"elevation": { "0": 0, "1": 2, "2": 4, "3": 8 }
+},
+"components": {
+"AppBar": { "height": 56, "background": "surface", "elevation": 0,
+"titleStyle": { "size": "h2", "weight": "semibold", "color": "secondary" },
+"actions": [{ "icon": "filter", "action": "open_filters" }]
+},
+"TabBar": { "height": 64, "background": "surface", "activeColor": "primary", "inactiveColor": "muted", "radius": "lg" },
+"SearchField": { "placeholder": "Search restaurants, dishes", "leadingIcon": "search", "radius": "md", "bg": "#F3F4F6", "padding": { "x": 16, "y": 12 } },
+"CategoryChip": { "radius": "pill", "padding": { "x": 14, "y": 8 }, "activeBg": "#FFEFE3", "activeColor": "primary", "inactiveBg": "#F3F4F6", "inactiveColor": "secondary" },
+"CardRestaurant": {
+"layout": "row",
+"image": { "ratio": 1, "radius": "md" },
+"titleStyle": { "size": "h3", "weight": "semibold" },
+"metaStyle": { "size": "caption", "color": "muted" },
+"badge": { "icon": "star", "color": "#F59E0B" }
+},
+"CardDish": {
+"image": { "ratio": 1.2, "radius": "md" },
+"priceStyle": { "size": "h3", "weight": "bold", "color": "secondary" },
+"addButton": { "bg": "primary", "color": "surface", "radius": "pill" }
+},
+"QtyStepper": { "radius": "pill", "bg": "#F3F4F6", "button": { "bg": "surface", "color": "secondary" } },
+"PrimaryButton": { "height": 54, "radius": "lg", "bg": "primary", "color": "surface", "loadingIcon": "clock" },
+"CouponField": { "placeholder": "Enter promo code", "icon": "coupon", "radius": "md", "bg": "#F3F4F6" }
+},
+"screens": {
+"home": {
+"appBar": { "title": "Hungry Today?" },
+"sections": [
+{ "type": "heroBanner", "items": [{ "title": "Best healthy food near you", "image": "assets/hero/healthy.jpg", "cta": { "text": "Explore", "action": "go_browse" } }] },
+{ "type": "categories", "title": "Categories", "chips": ["Pizza","Burgers","Sushi","Salad","Korean","Mexican","Vegan"] },
+{ "type": "carousel", "title": "Popular", "card": "CardDish", "itemsRef": "popularDishes" },
+{ "type": "list", "title": "Near You", "card": "CardRestaurant", "itemsRef": "nearbyRestaurants" }
+],
+"fab": { "icon": "bag", "action": "open_cart", "bg": "primary", "color": "surface" }
+},
+"browse": {
+"appBar": { "title": "Nearby Restaurants" },
+"search": "SearchField",
+"filtersButton": { "icon": "filter", "action": "open_filters" },
+"list": { "card": "CardRestaurant", "itemsRef": "allRestaurants" }
+},
+"restaurant": {
+"appBar": { "titleRef": "restaurant.name" },
+"header": { "banner": true, "rating": true, "meta": ["deliveryTime","distance","priceLevel"] },
+"menu": {
+"sections": [
+{ "title": "Recommended", "itemsRef": "restaurant.recommended" },
+{ "title": "Salads", "itemsRef": "restaurant.salads" },
+{ "title": "Burgers", "itemsRef": "restaurant.burgers" }
+],
+"card": "CardDish"
+}
+},
+"dish": {
+"appBar": { "title": "Dish Details" },
+"content": {
+"image": true, "title": true, "price": true, "rating": true, "description": true,
+"customize": [
+{ "id": "size", "type": "single", "title": "Size", "options": [
+{ "id": "small", "label": "Small", "priceDiff": 0 },
+{ "id": "medium", "label": "Medium", "priceDiff": 1.5 },
+{ "id": "large", "label": "Large", "priceDiff": 3 }
+]},
+{ "id": "extras", "type": "multi", "title": "Add-ons", "options": [
+{ "id": "cheese", "label": "Cheese", "priceDiff": 0.5 },
+{ "id": "avocado", "label": "Avocado", "priceDiff": 1.0 },
+{ "id": "egg", "label": "Egg", "priceDiff": 0.8 }
+]}
+],
+"quantity": "QtyStepper",
+"cta": { "component": "PrimaryButton", "text": "Add to Cart", "action": "add_to_cart" }
+}
+},
+"cart": {
+"appBar": { "title": "Order Details" },
+"items": true,
+"coupon": "CouponField",
+"summary": { "rows": ["subtotal","discount","delivery","tax","total"] },
+"cta": { "component": "PrimaryButton", "text": "Checkout", "action": "go_checkout" }
+},
+"checkout": {
+"appBar": { "title": "Checkout" },
+"address": { "title": "Deliver to", "fields": ["name","phone","line1","line2","city","zip"], "saved": true },
+"paymentMethods": [
+{ "id": "visa_ending_4242", "brand": "VISA", "last4": "4242", "selected": true },
+{ "id": "cod", "brand": "Cash", "last4": "", "selected": false }
+],
+"fees": { "delivery": 3.99, "service": 1.99, "taxRate": 0.08 },
+"cta": { "component": "PrimaryButton", "text": "Send Order", "action": "place_order" }
+},
+"payment": {
+"appBar": { "title": "Payment Details" },
+"cardForm": { "fields": ["cardholder","number","expiry","cvc"], "saveForLater": true },
+"cta": { "component": "PrimaryButton", "text": "Add Card", "action": "save_card" }
+},
+"track": {
+"appBar": { "title": "Track your Delivery" },
+"steps": [
+{ "id": "confirmed", "title": "Order Confirmed", "icon": "check" },
+{ "id": "preparing", "title": "Order in Progress", "icon": "clock" },
+{ "id": "on_the_way", "title": "Delivery on the Way", "icon": "map" }
+],
+"map": { "showCourier": true, "eta": true }
+},
+"orders": {
+"appBar": { "title": "My Order" },
+"tabs": ["upcoming","history"],
+"list": { "card": "CardRestaurant", "itemsRef": "orders" }
+},
+"favorites": { "appBar": { "title": "Favorite" }, "grid": { "columns": 2, "card": "CardDish", "itemsRef": "favorites" } },
+"history": { "appBar": { "title": "History" }, "filters": ["status","date","tags"], "list": { "card": "CardRestaurant", "itemsRef": "orderHistory" } },
+"filters": {
+"appBar": { "title": "Filter" },
+"sets": [
+{ "id": "category", "type": "multi", "options": ["Food","Drinks","Dessert"] },
+{ "id": "price", "type": "range", "min": 0, "max": 100, "step": 1 },
+{ "id": "rating", "type": "stars", "min": 1, "max": 5 },
+{ "id": "ingredients", "type": "multi", "options": ["Vegan","Sugar","Meat","Gluten Free"] }
+],
+"apply": { "component": "PrimaryButton", "text": "Done", "action": "apply_filters" }
+},
+"profile": {
+"appBar": { "title": "Account" },
+"header": { "avatar": "assets/users/amy.png", "greeting": "Hi there Amy!" },
+"menu": [
+{ "title": "Payment Details", "screen": "payment" },
+{ "title": "My Orders", "screen": "orders" },
+{ "title": "Notifications", "screen": "settings" },
+{ "title": "About us", "screen": "settings" }
+],
+"footer": { "text": "Log Out", "action": "logout" }
+},
+"edit_profile": {
+"appBar": { "title": "Edit Profile" },
+"form": { "fields": ["fullName","email","phone","address"], "cta": { "component": "PrimaryButton", "text": "Save", "action": "save_profile" } }
+},
+"success": {
+"celebration": true,
+"title": "Success!",
+"subtitle": "Order is placed and on its way.",
+"cta": { "component": "PrimaryButton", "text": "Go Shopping", "action": "go_home" }
+}
+},
+"data": {
+"nearbyRestaurants": [
+{ "id": "r_korean_house", "name": "Korean House", "rating": 4.7, "deliveryTime": "25-35 min", "distanceKm": 1.2, "priceLevel": "", "image": "assets/restaurants/korean.jpg", "cuisines": ["Korean","Asian"] },
+{ "id": "r_mex_mex", "name": "MexMex", "rating": 4.5, "deliveryTime": "20-30 min", "distanceKm": 0.9, "priceLevel": "", "image": "assets/restaurants/mexican.jpg", "cuisines": ["Mexican"] },
+{ "id": "r_green_bowl", "name": "Green Bowl", "rating": 4.8, "deliveryTime": "15-25 min", "distanceKm": 0.7, "priceLevel": "", "image": "assets/restaurants/vegan.jpg", "cuisines": ["Vegan","Healthy"] }
+],
+"allRestaurants": "@nearbyRestaurants",
+"popularDishes": [
+{ "id": "d_hot_pizza", "title": "Hot Pizza", "price": 12.0, "rating": 4.6, "image": "assets/dishes/pizza.jpg", "restaurantId": "r_mex_mex", "tags": ["Pizza"] },
+{ "id": "d_egg_salad", "title": "Egg Salad", "price": 9.5, "rating": 4.3, "image": "assets/dishes/egg_salad.jpg", "restaurantId": "r_green_bowl", "tags": ["Salad"] },
+{ "id": "d_korean_sushi", "title": "Korean Sushi", "price": 13.0, "rating": 4.7, "image": "assets/dishes/korean_sushi.jpg", "restaurantId": "r_korean_house", "tags": ["Sushi"] }
+],
+"restaurants": {
+"r_korean_house": {
+"id": "r_korean_house",
+"name": "Korean House",
+"banner": "assets/restaurants/korean_banner.jpg",
+"rating": 4.7,
+"deliveryTime": "25-35 min",
+"distanceKm": 1.2,
+"priceLevel": "",
+"recommended": ["d_korean_sushi"],
+"salads": ["d_vegan_salad","d_egg_salad"],
+"burgers": ["d_beef_burger"]
+}
+},
+"dishes": {
+"d_vegan_salad": { "id": "d_vegan_salad", "title": "Vegan Salad", "price": 8.5, "rating": 4.2, "image": "assets/dishes/vegan_salad.jpg", "description": "Fresh veggies with nuts and citrus.", "restaurantId": "r_green_bowl" },
+"d_beef_burger": { "id": "d_beef_burger", "title": "Cheese Burger", "price": 10.0, "rating": 4.4, "image": "assets/dishes/burger.jpg", "description": "Beef patty, cheddar, pickles.", "restaurantId": "r_korean_house" },
+"d_korean_sushi": { "id": "d_korean_sushi", "title": "Korean Sushi", "price": 13.0, "rating": 4.7, "image": "assets/dishes/korean_sushi.jpg", "description": "Fusion rolls with spicy gochujang.", "restaurantId": "r_korean_house" }
+},
+"orders": [
+{
+"id": "o_1001",
+"status": "preparing",
+"restaurantId": "r_korean_house",
+"items": [{ "dishId": "d_korean_sushi", "qty": 2, "options": { "size": "medium", "extras": ["cheese"] } }],
+"prices": { "subtotal": 26.0, "delivery": 3.99, "tax": 2.4, "total": 32.39 }
+}
+],
+"orderHistory": [],
+"favorites": ["d_hot_pizza","d_korean_sushi"]
+},
+"logic": {
+"actions": {
+"open_cart": { "type": "navigate", "to": "cart" },
+"go_browse": { "type": "navigate", "to": "browse" },
+"open_filters": { "type": "navigate", "to": "filters" },
+"add_to_cart": { "type": "cart.add", "payload": { "dishIdRef": "dish.id", "qtyRef": "quantity", "optionsRef": "customize" } },
+"go_checkout": { "type": "navigate", "to": "checkout" },
+"place_order": { "type": "order.place" },
+"save_card": { "type": "payment.save" },
+"save_profile": { "type": "profile.save" },
+"apply_filters": { "type": "filters.apply" },
+"go_home": { "type": "navigate", "to": "home" },
+"logout": { "type": "auth.logout" }
+},
+"pricing": {
+"currency": "USD",
+"format": "symbol",
+"taxRate": 0.08,
+"deliveryBase": 3.99,
+"serviceFee": 1.99,
+"discounts": [{ "code": "WELCOME10", "type": "percent", "value": 10 }]
+}
+}
+}
